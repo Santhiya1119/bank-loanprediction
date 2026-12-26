@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Loan Prediction Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">LoanPredict</div>
+
+    <nav>
+        <a href="/">Home</a>
+    </nav>
+
+</header>
+
+<section class="result-section">
+
+    <div class="result-card">
+
+        {% if status == "approved" %}
+
+            <div class="result-icon success">✓</div>
+
+            <h1 class="success-text">
+                Loan Approved!
+            </h1>
+
+            <p>
+                The Machine Learning model predicts
+                that this application is eligible.
+            </p>
+
+        {% else %}
+
+            <div class="result-icon rejected">✕</div>
+
+            <h1 class="rejected-text">
+                Loan Not Approved
+            </h1>
+
+            <p>
+                The Machine Learning model predicts
+                that this application is not eligible.
+            </p>
+
+        {% endif %}
+
+        <div class="probability">
+
+            <h3>Predicted Approval Probability</h3>
+
+            <h2>{{ probability }}%</h2>
+
+        </div>
+
+        <a href="/" class="hero-btn">
+            Apply Again
+        </a>
+
+        <p class="disclaimer">
+            This is an educational machine learning
+            prediction, not an actual bank decision.
+        </p>
+
+    </div>
+
+</section>
+
+</body>
+</html>
