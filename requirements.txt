@@ -2,4 +2,4 @@ Flask
 gunicorn
 pandas
 numpy
-scikit-learnv
+scikit-learn
